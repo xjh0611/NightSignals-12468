@@ -1,0 +1,69 @@
+$ uname -sm
+Linux x86_64
+$ bash check.sh
+$ node --version
+v24.24.0
+$ python3 --version
+Python 3.12.16
+$ ffmpeg -version | sed -n 1p
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+$ ffprobe -version | sed -n 1p
+ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+$ node test.cjs
+Score PASS | L 24 | R 32 | together 0,48,96,144,192,240,288,336
+Transport PASS | 56 onsets + 2 after wrap | 47/48 and 383/0
+Audio scheduling PASS | mute L/R/both | drag | stale queue | resume | half speed
+UI simulation PASS | step | keyboard | next sync | clean mode | reset race
+$ node audio-test.cjs
+PASS mock Web Audio: 56 notes, 280 partials, channel routing and envelopes
+PASS PCM: 768000 samples/channel, 24 L + 32 R attacks, silent gaps and loop seam
+$ python3 verify.py
+H.264 1280x720 | 24 fps | 384 frames | 16.000 s | AAC stereo 48000 Hz
+L decoded onsets 24 at frames 0 16 32 48 64 80 96 112 128 144 160 176 192 208 224 240 256 272 288 304 320 336 352 368
+R decoded onsets 32 at frames 0 12 24 36 48 60 72 84 96 108 120 132 144 156 168 180 192 204 216 228 240 252 264 276 288 300 312 324 336 348 360 372
+L lantern luma rises 24 at frames 0 16 32 48 64 80 96 112 128 144 160 176 192 208 224 240 256 272 288 304 320 336 352 368
+R lantern luma rises 32 at frames 0 12 24 36 48 60 72 84 96 108 120 132 144 156 168 180 192 204 216 228 240 252 264 276 288 300 312 324 336 348 360 372
+Water meeting luma rises 8 at frames 0 48 96 144 192 240 288 336
+PASS | all 384 frames: presentation times, 3/4 beat dots, 8 round dots
+PASS | decoded audio and light onsets match, including all 8 meetings
+
+$ bash reproduce.sh
+$ node -p "require('@napi-rs/canvas/package.json').version"
+0.1.100
+$ node score.cjs
+$ bash render.sh
+$ python3 verify.py
+H.264 1280x720 | 24 fps | 384 frames | 16.000 s | AAC stereo 48000 Hz
+L decoded onsets 24 at frames 0 16 32 48 64 80 96 112 128 144 160 176 192 208 224 240 256 272 288 304 320 336 352 368
+R decoded onsets 32 at frames 0 12 24 36 48 60 72 84 96 108 120 132 144 156 168 180 192 204 216 228 240 252 264 276 288 300 312 324 336 348 360 372
+L lantern luma rises 24 at frames 0 16 32 48 64 80 96 112 128 144 160 176 192 208 224 240 256 272 288 304 320 336 352 368
+R lantern luma rises 32 at frames 0 12 24 36 48 60 72 84 96 108 120 132 144 156 168 180 192 204 216 228 240 252 264 276 288 300 312 324 336 348 360 372
+Water meeting luma rises 8 at frames 0 48 96 144 192 240 288 336
+PASS | all 384 frames: presentation times, 3/4 beat dots, 8 round dots
+PASS | decoded audio and light onsets match, including all 8 meetings
+IDENTICAL inputs/events.json
+IDENTICAL score.js
+IDENTICAL frames/0.png
+IDENTICAL frames/12.png
+IDENTICAL frames/16.png
+IDENTICAL frames/47.png
+IDENTICAL frames/48.png
+IDENTICAL frames/383.png
+IDENTICAL Beacons.mp4
+
+浏览器独立核验
+Chrome 打开本地静态预览的 browser-test.html，点“运行核验”。页面输出如下。
+
+✓　000 → 383 → 000，首帧逐像素一致
+✓　012 → 016 → 012，左右提示与画面复现
+✓　047 → 048，第二轮双塔同亮
+✓　左声道 24 次，间隔 16 帧
+✓　右声道 32 次，间隔 12 帧
+✓　同亮 8 次　0 · 48 · 96 · 144 · 192 · 240 · 288 · 336
+通过　/　Canvas + Web Audio
+
+交互抽查
+桌面页面点选第 4、5 格，显示 012、016。点下一次同亮后显示 048、02 / 08。
+半速和左声部静音状态下播放，拖动后继续播放。纯画面隐藏控件，Esc 恢复。
+窄屏预览中右声部静音可切换。暂停拖动后停在 220，第八轮跳下一次同亮后停在 000。
+浏览器核验页面通过原生 OfflineAudioContext 测量声音，未测量实体播放设备的输出或延迟。

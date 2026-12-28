@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浏览器核验 · 两座灯塔何时同亮？</title>
+<style>
+  *{box-sizing:border-box}
+  body{background:#060f20;color:#fdf3dc;font:16px/1.65 system-ui;margin:36px auto;width:min(840px,92vw)}
+  main{display:grid;gap:12px}
+  h1,p{margin:0} h1{font-size:clamp(22px,4vw,32px);font-weight:550}
+  p,small{color:#abc2d0}small{letter-spacing:.16em}
+  canvas{width:100%;height:auto;border-radius:12px;display:block}
+  button{font:inherit;font-weight:600;color:#111e31;background:#ffe1a8;padding:8px 24px;border:none;border-radius:32px;cursor:pointer}
+  button:disabled{opacity:.5}
+  a{color:#83e0db;margin-left:14px}
+  pre{background:#0f2034;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;padding:18px;line-height:1.8;margin:0}
+</style>
+<main>
+  <small>NIGHT SIGNALS　/　BROWSER CHECK</small>
+  <h1>在这台设备上检查画面与声部</h1>
+  <p>使用浏览器本身的 Canvas 和 Web Audio 离线渲染，全程静音。测试会检查跳帧、循环、声道和起音。实际试听与拖动手感请回到主页面确认。</p>
+  <div><button id="check">运行核验</button><a href="index.html">回到作品 ↗</a></div>
+  <pre id="report" role="status">等待运行</pre>
+  <canvas id="scene" width="1280" height="720" aria-label="核验中的灯塔画面"></canvas>
+</main>
+
+<!-- Exercise the actual control module on a separate fixture, without a server. -->
+<div hidden>
+  <input type="range" id="seek" min="0" max="383" value="0">
+  <button id="play" disabled><span></span></button>
+  <button id="reset"></button><button id="prev"></button><button id="next"></button>
+  <button id="left"></button><button id="right"></button><button id="reveal"></button>
+  <button id="soloMode"></button><button id="speed"></button>
+  <span id="cycle"></span><span id="event"></span><span id="time"></span><span id="read"></span>
+</div>
+<script src="score.js"></script>
+<script src="synth.js"></script>
+<script src="scene.js"></script>
+<script>
+// Keep readback on the same rendering backend across repeated comparisons.
+document.getElementById('scene').getContext('2d', {willReadFrequently: true});
+</script>
+<script src="player.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const report = $('report'), button = $('check');
+  function assert(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+  function log(s) { report.textContent += s + '\n'; }
+  function visual() {
+    const ctx = $('scene').getContext('2d');
+    const pixels = () => ctx.getImageData(0, 0, 1280, 720).data;
+    window.seekFrame(0);
+    const first = pixels();
+    $('prev').click();
+    assert($('read').textContent === '383 / 383', '向前跨越首帧失败');
+    $('next').click();
+    assert($('read').textContent === '000 / 383', '末帧回环失败');
+    assert(pixels().every((v,i) => v === first[i]), '首帧重绘不一致');
+    log('✓　000 → 383 → 000，首帧逐像素一致');
+    window.seekFrame(12);
+    const before = pixels();
+    assert($('event').textContent === '右塔起音', '第 12 帧标注失败');
+    window.seekFrame(16);
+    assert($('event').textContent === '左塔起音', '第 16 帧标注失败');
+    assert(pixels().some((v,i) => v !== before[i]), '左右起音画面未变化');
+    window.seekFrame(12);
+    assert(pixels().every((v,i) => v === before[i]), '回拖后画面不一致');
+    log('✓　012 → 016 → 012，左右提示与画面复现');
+    window.seekFrame(47);
+    $('reveal').click();
+    assert($('read').textContent === '048 / 383' && $('cycle').textContent === '02 / 08'
+      && $('event').textContent === '双塔同亮', '下一次同亮定位失败');
+    log('✓　047 → 048，第二轮双塔同亮');
+  }
+  async function audio() {
+    // Use a real browser audio graph and measure its rendered waveform.
+    const rate = 48000;
+    const ac = new OfflineAudioContext(2, rate * 16, rate);
+    const merge = ac.createChannelMerger(2);
+    merge.connect(ac.destination);
+    const buses = [0,1].map(side => {
+      const g = ac.createGain();
+      g.connect(merge, 0, side);
+      return g;
+    });
+    for (const e of score.events) soundNote(ac, buses[e.side], e, e.frame / 24, score);
+    const buffer = await ac.startRendering();
+    const hits = [[], []];
+    for (let channel = 0; channel < 2; channel++) {
+      const samples = buffer.getChannelData(channel);
+      for (let frame = 0; frame < 384; frame++) {
+        const from = frame * 2000;
+        let peak = 0, prior = 0;
+        for (let i = 0; i < 960; i++) {
+          peak = Math.max(peak, Math.abs(samples[from + i]));
+          if (from) prior = Math.max(prior, Math.abs(samples[from - i - 1]));
+        }
+        if (peak > .137 && prior < .055) hits[channel].push(frame);
+      }
+      const n = channel ? 12 : 16;
+      assert(hits[channel].length === 384/n && hits[channel].every((f,i) => f === i*n),
+        '起音帧异常，声道 ' + channel + ' / ' + hits[channel].join(', '));
+      log('✓　' + (channel ? '右' : '左') + '声道 ' + hits[channel].length + ' 次，间隔 ' + n + ' 帧');
+    }
+    const joint = hits[0].filter(f => hits[1].includes(f));
+    log('✓　同亮 ' + joint.length + ' 次　' + joint.join(' · '));
+  }
+  button.onclick = async () => {
+    button.disabled = true;
+    report.textContent = '';
+    try {
+      visual();
+      await audio();
+      log('通过　/　Canvas + Web Audio');
+    } catch (error) {
+      log('未通过　/　' + error.message);
+    } finally {
+      button.disabled = false;
+    }
+  };
+})();
+</script>
+</html>

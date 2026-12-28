@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091324">
+<title>两座灯塔何时同亮？ · Night Signals</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff3d7;--gold:#ffcf8c;--dim:#a4b3c9;--line:#ffffff1c;--sea:#69e2de;--sun:#ffb362;--bg:#08101e;--panel:#101d31}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 28% -4%,#162b47 0,transparent 63%),var(--bg);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;color:#f0f4fa}
+a,button,input{-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;display:inline-flex;align-items:center;justify-content:center;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;gap:7px;padding:0;transition:background .15s,color .15s,box-shadow .15s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+button:hover,a:hover{color:#fff2ca}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.defs{position:absolute;width:0;height:0}
+main{max-width:1480px;width:92%;margin:0 auto;padding:0 0 28px}
+header,.heading,.transport,.between,.brand,footer,.rack,.count,.meter,.track,.group{display:flex;align-items:center}
+header,.heading,.between,footer,.meter,.track{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{color:var(--paper);font:600 15px/1 Georgia,serif;letter-spacing:.18em;gap:13px}
+.brand svg{width:34px;height:34px;color:var(--gold)}
+header a{color:#dae4ee;font-size:13px}
+header a svg{width:17px;color:var(--gold)}
+h1{font:600 clamp(27px,2.6vw,42px)/1.3 "Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;letter-spacing:.04em;margin:0;color:var(--paper)}
+.heading{margin:32px 0 23px;align-items:end;gap:16px}
+.meta{color:var(--dim);font:13px/1.6 ui-monospace,monospace;letter-spacing:.04em}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,26vw,385px);gap:24px;align-items:start}
+.player,.desk{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#0f1c30;box-shadow:0 22px 70px #02050e36}
+#scene{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#071425}
+.controls{padding:0 21px 17px}
+.scrub{display:flex;align-items:center;gap:15px;padding:12px 0 9px}
+#time,.end,#read,#cycle{font:13px/1.2 ui-monospace,Consolas,monospace;white-space:nowrap;font-variant-numeric:tabular-nums}
+#time{color:var(--gold)}.end{color:var(--dim)}
+#seek{--pct:0%;cursor:pointer;-webkit-appearance:none;appearance:none;min-width:0;width:100%;height:26px;margin:0;background:linear-gradient(90deg,var(--gold) var(--pct),#33465e var(--pct)) left center/100% 4px no-repeat;touch-action:none}
+#seek::-webkit-slider-thumb{appearance:none;background:var(--paper);border-radius:50%;width:13px;height:13px;box-shadow:0 0 0 4px #ffce8530}
+#seek::-moz-range-thumb{background:var(--paper);border:none;border-radius:50%;width:13px;height:13px}
+.transport{gap:6px}
+.transport button,.track button{border-radius:10px;min-width:39px;height:39px;color:#ccdaee}
+.transport button:hover,.track button:hover{background:#ffffff12;color:white}
+.grow{flex:1}
+#play{border-radius:40px;min-width:98px;background:var(--gold);color:#192136;font-weight:650;margin-right:7px;height:43px}
+#play:hover{background:#ffe0b0}
+#play svg{width:17px;fill:currentColor}
+[aria-pressed=false] .is-on,[aria-pressed=true] .is-off{display:none}
+#speed{font:600 15px/1.3 ui-monospace,monospace;min-width:52px}
+#speed[aria-pressed=true]{color:var(--sea);background:#65ded719}
+#soloMode{margin-left:5px}
+.frame{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:12px;border-right:1px solid var(--line);padding-right:17px;margin-right:5px}
+.desk{background:linear-gradient(150deg,#172941,#0e1a2d 80%);padding:23px 24px;align-self:stretch;display:flex;flex-direction:column}
+.desk h2{margin:0;font-size:18px;font-weight:600;letter-spacing:.05em}
+.ratio{font:italic 26px/1 Georgia,serif;color:var(--gold)}
+.desk .between{margin-bottom:11px}
+.track{padding:13px 0;gap:10px}
+.track+.track{border-top:1px solid var(--line)}
+.l{--accent:var(--sun)}.r{--accent:var(--sea)}
+.wave{width:42px;height:42px;border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);display:grid;place-items:center}
+.wave svg{width:24px;height:24px}
+.track strong{font-weight:550;font-size:15px;display:block}
+.track small{color:var(--dim);font-size:12px}
+.track button{color:var(--accent);background:#07112060;margin-left:auto}
+.track button[aria-pressed=true]{color:#9daec2;background:#ffffff08}
+.track:has([aria-pressed=true]) .wave{opacity:.35}
+.pattern{margin:8px 0 21px;padding:16px 0 19px;border-block:1px solid var(--line)}
+.meter{font-size:13px;color:#cad4e4;margin:0 0 12px}
+.meter strong{color:#f8fcff;font-weight:550}
+#chart{display:grid;grid-template-columns:repeat(12,1fr);gap:1px}
+#chart button{flex-direction:column;height:73px;gap:12px;position:relative;border-radius:6px;font:11px/1 ui-monospace,monospace;color:#9eacc2}
+#chart button:hover{background:#ffffff12}
+#chart i{height:5px;width:5px;border-radius:50%;background:#445770;display:grid;place-items:center}
+#chart i.note:after{content:'';width:10px;height:10px;background:var(--accent);border-radius:50%;position:absolute;align-self:center;justify-self:center}
+#chart button[aria-current=true]{box-shadow:inset 0 0 0 1px #ffde9b80;background:#ffdc9f10;color:var(--paper)}
+#chart button[aria-current=true] .note:after{box-shadow:0 0 9px var(--accent)}
+#chart b{margin-top:4px;font-weight:400}
+.hint{font-size:13px;line-height:1.75;color:#b3c3d7;margin:11px 0 0}
+.count{color:var(--dim);font-size:13px;gap:12px}
+#cycle{color:white}
+#event{margin-left:auto;color:var(--paper);font-size:14px}
+#reveal{width:100%;background:#ffdb9410;color:#ffda9e;border:1px solid #e7bf733f;border-radius:10px;height:45px;margin-top:16px;font-weight:550;font-size:14px;gap:14px}
+#reveal:hover{background:#ffdb9424}
+#reveal svg{width:17px}
+footer{padding:21px 0 0;color:#a5b6cd;font-size:12px;gap:12px;flex-wrap:wrap}
+.rack{gap:18px;flex-wrap:wrap}
+kbd{border:1px solid #ffffff30;padding:2px 6px;border-radius:5px;font:12px/1.5 ui-monospace,monospace;margin-right:5px;color:#d4deee}
+footer a{color:#bacbdd}
+footer svg{width:15px}
+body.clean{overflow:hidden;background:#030913}
+.clean header,.clean .heading,.clean footer,.clean .desk,.clean .controls{display:none}
+.clean .player{position:fixed;inset:0;background:#030913;display:grid;place-items:center;width:100%;border:0;border-radius:0;cursor:zoom-out}
+.clean #scene{width:min(100vw,177.77778vh);height:auto;max-height:100dvh;object-fit:contain}
+@media(max-width:1160px){
+main{width:94%}.heading{margin:22px 0 18px}.stage{gap:16px}.desk{padding:17px 19px}.track{padding:9px 0}.desk .between{margin-bottom:4px}.pattern{padding:12px 0;margin-bottom:15px}.meter{margin-bottom:5px}.hint{margin-top:6px}.controls{padding:0 16px 13px}header{height:63px}
+}
+@media(max-width:935px){
+main{max-width:800px}.stage{grid-template-columns:1fr}.desk{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}.desk .between,.channels{grid-column:1}.pattern{grid-column:2;grid-row:1 / 3;margin:0;border:0;padding:4px 0}.track{padding:7px 0}.count{grid-column:1}#reveal{grid-column:2;margin:0}.meta{font-size:12px}footer .rack{gap:12px}
+}
+@media(max-width:650px){
+main{width:calc(100% - 26px)}header{height:57px}.brand{font-size:12px;gap:8px}.brand svg{width:26px;height:26px}.heading{display:block;margin:18px 0 13px}.meta{display:block;margin-top:6px;font-size:11px}header a{font-size:12px}.player,.desk{border-radius:13px}.controls{padding:0 10px 10px}.scrub{padding:6px 2px;gap:10px}#time,.end,#read{font-size:11px}
+.transport{gap:1px}.transport button{min-width:33px;height:36px}#play{min-width:70px;height:37px;margin-right:3px;font-size:13px;gap:4px}#play svg{width:14px}.transport svg{width:17px}#speed{min-width:37px;font-size:13px}#soloMode{margin:0}.frame{border:0;margin:0;padding:0;gap:0}.frame span{display:none}
+.desk{display:flex;padding:16px 18px;gap:0}.desk .between{margin-bottom:14px}.channels{display:grid;grid-template-columns:1fr 1fr;gap:16px}.track{padding:0;gap:4px}.track+.track{border:0}.track strong{font-size:14px;color:var(--accent)}.wave{display:none}.track button{min-width:36px}.pattern{padding:14px 0;border-block:1px solid var(--line);margin:15px 0}.hint{font-size:12px}.count{margin-bottom:13px}footer{padding:12px 0;justify-content:center}footer .rack{display:none}
+}
+@media(max-width:370px){.frame{display:none}#play{min-width:62px}.channels{gap:8px}.track small{font-size:11px}.desk{padding:16px 13px}}
+@media(min-width:936px) and (max-height:800px){
+  header{height:52px}.heading{margin:14px 0 15px}h1{font-size:29px}
+  .controls{padding-bottom:12px}.scrub{padding:6px 0}footer{padding-top:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z M16 9l6 6m0-6-6 6"/></symbol>
+</svg>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 16 11 14M2 9l9 3M38 16l-9-2M38 9l-9 3M12 10l8-6 8 6ZM16 10v7m8-7v7M13 17h14M16 17l-3 13m11-13 3 13M15 23l10-3M4 30q4 3 8 0t8 0 8 0 8 0M8 35q4 3 8 0t8 0 8 0"/><circle fill="currentColor" cx="20" cy="13.5" r="1"/></svg>NIGHT SIGNALS</div>
+<a href="Beacons.mp4" id="film"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>观看短片</a>
+</header>
+<div class="heading"><h1>两座灯塔何时同亮？</h1><div class="meta">复节奏工作坊　/　16 秒　·　24 FPS</div></div>
+<div class="stage">
+<section class="player" aria-label="灯塔动画播放器">
+<canvas id="scene" width="1280" height="720" aria-label="暖色左塔每轮亮三次，青色右塔亮四次。海面中央光圈标出共同起音。"></canvas>
+<div class="controls">
+<div class="scrub"><output id="time">00:00.00</output><input aria-label="定位画面" type="range" id="seek" min="0" max="383" step="1" value="0"><span class="end">00:16.00</span></div>
+<div class="transport">
+<button id="play" aria-pressed="false" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-off" d="M6 4 20 12 6 20Z"/><path class="is-on" d="M6 4h3v16H6ZM15 4h3v16h-3Z"/></svg><span>播放</span></button>
+<button id="reset" aria-label="回到开头" title="回到开头 (Home)"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="prev" aria-label="上一帧" title="上一帧 (←)"><svg viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7Z"/></svg></button>
+<button id="next" aria-label="下一帧" title="下一帧 (→)"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7Z"/></svg></button>
+<div class="grow"></div><div class="frame"><span>帧</span><output id="read">000 / 383</output></div>
+<button id="speed" aria-pressed="false" aria-label="半速播放" title="原速 / 半速"><span>1×</span></button>
+<button id="soloMode" aria-pressed="false" aria-label="纯画面" title="纯画面，点击画面或按 Esc 退出"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></svg></button>
+</div>
+</div>
+</section>
+<aside class="desk" aria-label="节拍工作台">
+<div class="between"><h2>分声部听</h2><span class="ratio">3 ∶ 4</span></div>
+<div class="channels">
+<div class="track l">
+<div class="wave"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4" stroke-width="2.4"/></svg></div>
+<div><strong>左塔 · 木音</strong><small>每轮 3 拍</small></div>
+<button id="left" aria-label="左塔静音" title="开关左声部 (L)" aria-pressed="false"><svg class="is-off"><use href="#sound"/></svg><svg class="is-on"><use href="#mute"/></svg></button>
+</div>
+<div class="track r">
+<div class="wave"><svg viewBox="0 0 24 24"><path d="M2 10v4m3-8v12m4-8v4m3-11v18m4-11v4m3-8v12m3-8v4" stroke-width="1.8"/></svg></div>
+<div><strong>右塔 · 玻璃音</strong><small>每轮 4 拍</small></div>
+<button id="right" aria-label="右塔静音" title="开关右声部 (R)" aria-pressed="false"><svg class="is-off"><use href="#sound"/></svg><svg class="is-on"><use href="#mute"/></svg></button>
+</div></div>
+<div class="pattern">
+<div class="meter"><strong>一轮 12 格</strong><span>每格 4 帧</span></div>
+<div id="chart" role="group" aria-label="点选本轮任意一格暂停定位"></div>
+<p class="hint">点格子看这一拍。上排每 4 格亮一次，下排每 3 格亮一次。试试把一边静音，跟着另一边打拍子。</p>
+</div>
+<div class="grow"></div>
+<div class="count">轮次 <strong id="cycle">01 / 08</strong><span id="event">双塔同亮</span></div>
+<button id="reveal">跳到下一次同亮<svg viewBox="0 0 24 24"><path d="M3 12h16m-6-6 6 6-6 6"/></svg></button>
+</aside>
+</div>
+<footer><div class="rack"><span><kbd>Space</kbd> 播放 / 暂停</span><span><kbd>←</kbd><kbd>→</kbd> 逐帧</span><span><kbd>L</kbd><kbd>R</kbd> 静音</span><span><kbd>Esc</kbd> 退出纯画面</span></div>
+<a href="browser-test.html" id="testLink">浏览器自检 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></footer>
+</main>
+<script src="score.js"></script><script src="synth.js"></script><script src="scene.js"></script>
+<script>
+(() => {
+  const chart=document.getElementById('chart');
+  let current=-1, base=0;
+  const cells=Array.from({length:12},(_,i)=>{
+    const cell=document.createElement('button');
+    const a=i%4===0,b=i%3===0;
+    const label=a&&b?'双塔同亮':a?'左塔起音':b?'右塔起音':'余辉';
+    cell.setAttribute('aria-label','第 '+(i+1)+' 格，'+label);
+    cell.title='本轮第 '+i*4+' 帧 · '+label;
+    cell.innerHTML='<i class="l '+(a?'note':'')+'"></i><i class="r '+(b?'note':'')+'"></i><b>'+(i+1)+'</b>';
+    cell.onclick=()=>window.seekFrame(base+i*4);
+    chart.appendChild(cell);
+    return cell;
+  });
+  window.updateChart=f=>{
+    base=f-f%score.cycle;
+    const col=Math.floor((f-base)/4);
+    if(col===current)return;
+    if(current>=0)cells[current].removeAttribute('aria-current');
+    cells[col].setAttribute('aria-current','true');
+    current=col;
+  };
+})();
+</script>
+<script src="player.js"></script>
+</body></html>
