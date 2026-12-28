@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720" font-family="sans-serif">
+  <title>两座灯塔何时同亮？ · 构图与节奏设计稿</title>
+  <desc>左侧暖灯每十六帧触发一次，右侧冷灯每十二帧触发一次。每四十八帧在海面中心相遇，共八轮。</desc>
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#040d28"/><stop offset=".42" stop-color="#284777"/><stop offset=".77" stop-color="#d58183"/><stop offset="1" stop-color="#ffb372"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#c47f86"/><stop offset=".27" stop-color="#235479"/><stop offset=".56" stop-color="#103655"/><stop offset=".78" stop-color="#082039"/><stop offset="1" stop-color="#031328"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#fffcdf"/><stop offset="1" stop-color="#ffce95"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#fffbd2" stop-opacity=".55"/><stop offset="1" stop-color="#ffb472" stop-opacity="0"/></radialGradient>
+    <path id="star" d="M0-6L1-1 5 0 1 1 0 6 -1 1 -5 0 -1-1Z"/>
+    <path id="pine" d="M0-86L-8-54 -5-56 -13-35 -8-38 -20-9 -2-13 -2 0H2V-13L20-9 8-38 13-35 5-56 8-54Z"/>
+    <g id="forest" fill="#101f3c">
+      <use xlink:href="#pine" transform="translate(8 376) scale(1.1)"/><use xlink:href="#pine" transform="translate(38 378) scale(1.28)"/>
+      <use xlink:href="#pine" x="62" y="376"/><use xlink:href="#pine" transform="translate(98 388) scale(1.16)"/>
+      <use xlink:href="#pine" transform="translate(129 382) scale(.87)"/><use xlink:href="#pine" transform="translate(166 395) scale(1.3)"/>
+      <use xlink:href="#pine" x="191" y="387"/><path d="M0 343L116 367 207 371 257 392 0 409Z"/>
+    </g>
+    <g id="cottage">
+      <path fill="#f7c58d" d="M0 0V-17L14-32 29-17V0Z"/><path fill="#b96949" d="M29 0V-17H57V0Z"/>
+      <path fill="#13223e" d="M-5-16L13-36H43L61-16H28L13-29 1-16Z"/><path stroke="#ffec9e" stroke-width="5" d="M13-12V-4M38-12V-4M49-12V-4"/>
+    </g>
+    <g id="lantern">
+      <circle r="42" fill="currentColor" opacity=".16"/><circle r="29" fill="currentColor" opacity=".32"/>
+      <path d="M-38 24L-19 34H19L38 24Z M-33-16H33L0-41Z" fill="#152946"/>
+      <path stroke="#162a48" stroke-width="3" d="M0-38V-58M-38 21H38M-26-18V21M26-18V21"/>
+      <path fill="currentColor" d="M-23-15H23V19H-23Z"/><circle cy="-58" r="3" fill="currentColor"/>
+      <use xlink:href="#star" transform="scale(4.8)" fill="#fffde2"/>
+    </g>
+    <g id="face">
+      <path d="M-21 33L-39 179H39L21 33Z" fill="#ffe0b1"/>
+      <path d="M-23 51L-27 81H27L23 51Z M-31 113L-35 143H35L31 113Z" fill="currentColor"/>
+      <path fill="#182744" d="M-4 102V92Q0 85 4 92V102Z M-4 164V154Q0 147 4 154V164Z"/>
+      <path fill="#19243d" opacity=".35" d="M-21 33L-39 179H-6L-2 33Z"/>
+    </g>
+    <pattern id="ruler" patternUnits="userSpaceOnUse" x="160" y="656" width="80" height="16">
+      <path stroke="#a5c5d8" d="M.6 3V13M20 7V9M40 7V9M60 7V9"/>
+    </pattern>
+  </defs>
+
+  <g id="sky">
+    <rect width="1280" height="424" fill="url(#dusk)"/>
+    <g fill="#caf6ff">
+      <use xlink:href="#star" x="373" y="97"/><use xlink:href="#star" x="796" y="50"/><use xlink:href="#star" x="1126" y="104"/>
+      <use xlink:href="#star" x="52" y="198"/><use xlink:href="#star" x="832" y="179"/><use xlink:href="#star" x="465" y="190"/>
+      <path stroke="#b6dafa" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 106 .1 57 .1 124 .1 176" d="M303 32L898 84M37 79L463 125M843 89L1276 130M274 141L777 13M65 231L594 79M882 55L1279 222"/>
+    </g>
+    <circle cx="640" cy="164" r="193" fill="url(#halo)"/>
+    <g transform="translate(640 164)" fill="none" stroke="#ffe8c0" stroke-opacity=".35">
+      <circle r="125"/><circle r="99"/><circle r="82"/><circle r="62" stroke="none" fill="url(#pearl)"/>
+      <path stroke-width="2" stroke-opacity=".8" d="M-111 37H44M-83 44H74M-99 54H26M-25 61H56"/>
+    </g>
+  </g>
+  <g id="ridge">
+    <path fill="#ac6479" d="M0 286L79 250 149 304 240 253 345 337 391 296 599 361 700 323 800 253 905 324 1023 294 1061 329 1195 258 1280 286V424H0Z"/>
+    <path fill="#834f70" d="M0 317L159 343 236 292 302 358 381 300 466 355 624 401 698 347 742 330 800 253 781 341 876 296 980 371 1100 337 1204 271 1280 308V424H0Z"/>
+    <path fill="#493958" d="M0 337L234 312 339 358 395 342 516 397 543 387 605 424H0ZM654 424L720 372 751 379 861 312 823 380 903 349 991 380 1280 321V424Z"/>
+    <path fill="#212e4f" d="M0 319L286 393 371 375 449 401 481 397 542 424H0ZM726 424L854 390 896 396 1014 366 1078 380 1280 318V424Z"/>
+  </g>
+  <g id="sea">
+    <rect y="424" width="1280" height="296" fill="url(#water)"/>
+    <g fill="none" stroke-width="2">
+      <path stroke="#dce8ee" opacity=".42" d="M0 476H69M114 487H238M403 494H483M127 504H174M974 511H1084M1158 483H1280M1048 490H1133M818 494H856"/>
+      <path stroke="#ffb456" d="M317 477H375M335 484H360M322 489H343M349 493H388M343 500H358M365 510H375M310 518H352"/>
+      <path stroke="#50fafa" d="M914 477H962M908 484H935M926 489H979M905 496H923M948 507H967M917 514H932"/>
+      <path stroke="#ffdeaa" d="M604 431H680M583 438H647M624 442H694M588 453H639M629 460H672M610 466H668M604 508H652M568 516H636M587 527H614"/>
+      <path stroke="#88e9ef" d="M650 509H673M642 518H692M668 526H713M687 535H729"/>
+    </g>
+    <g id="boat" transform="translate(561 435)">
+      <path fill="#14243d" d="M-17 0H20L11 6H-11Z"/><path fill="#fff4c9" d="M0-33V-2H-15Z"/><path fill="#e46442" d="M3-24L15-2H3Z"/>
+    </g>
+  </g>
+  <g id="stone">
+    <use xlink:href="#forest"/><use xlink:href="#forest" transform="translate(1280 0) scale(-1 1)"/>
+    <use xlink:href="#cottage" x="170" y="396"/><use xlink:href="#cottage" transform="translate(1110 396) scale(-1 1)"/>
+    <g transform="translate(277 195)"><use xlink:href="#face" transform="scale(1 1.095)" color="#dd5a39"/><use xlink:href="#lantern" color="#ffb456"/></g>
+    <g transform="translate(1003 212)"><use xlink:href="#face" transform="scale(-1 1)" color="#128c99"/><use xlink:href="#lantern" color="#50fafa"/></g>
+    <path fill="#08172c" d="M0 373L133 390 183 397 277 386 413 415 473 475 305 463 0 475ZM780 475L870 433 905 408 1003 386 1094 397 1280 371V475L961 462Z"/>
+    <path fill="#203450" d="M0 435L80 399 116 432 74 417ZM139 434L208 405 238 439 201 422ZM283 423L325 400 361 440 315 415ZM873 453L950 409 989 433 944 426ZM986 427L1039 402 1069 431 1030 415ZM1092 436L1174 398 1280 429 1173 414Z"/>
+  </g>
+  <g id="light">
+    <path fill="#ffb456" opacity=".42" d="M277 195L588 492 692 487Z"/><path fill="#50fafa" opacity=".35" d="M1003 212L588 487 692 492Z"/>
+    <path fill="none" stroke="#ffedc7" stroke-width="2" d="M277 195L640 488 1003 212"/>
+    <g transform="translate(640 488)">
+      <ellipse rx="119" ry="45" fill="url(#halo)"/>
+      <g stroke="#fff7cb" stroke-width="1.5" fill="none"><ellipse rx="63" ry="14"/><ellipse rx="41" ry="9"/><ellipse rx="19" ry="4"/></g>
+      <use xlink:href="#star" transform="scale(3.8)" fill="#fffce4"/>
+    </g>
+  </g>
+  <g id="annotations" fill="#eef7ff" font-size="14">
+    <text x="40" y="43" font-size="20" font-weight="bold" letter-spacing="3">NIGHT SIGNALS</text>
+    <text x="40" y="68" fill="#aac6df" letter-spacing="2">两座灯塔何时同亮？　/　构图与节奏设计</text>
+    <text x="1240" y="42" text-anchor="end" font-size="15" letter-spacing="2">1280 × 720　/　24 FPS</text>
+    <text x="1240" y="67" text-anchor="end" fill="#aac6df">16 秒循环　·　384 帧</text>
+    <g fill="none" stroke="#e4f6ff" stroke-opacity=".8">
+      <path d="M43 141H167L223 195H247M1237 158H1118L1064 212H1033M847 117H767L704 153M700 498L757 538H874"/>
+      <path stroke-dasharray="4 5" d="M640 289V460"/>
+    </g>
+    <text x="43" y="130" fill="#ffcd85" font-weight="bold">左塔　277, 195</text>
+    <text x="1237" y="147" text-anchor="end" fill="#8dffff" font-weight="bold">右塔　1003, 212</text>
+    <text x="847" y="106" text-anchor="end">月心　640, 164</text>
+    <text x="874" y="528" text-anchor="end" fill="#fff2ba">交汇　640, 488</text>
+  </g>
+  <g id="pulse">
+    <g text-anchor="middle" font-size="15" font-weight="bold">
+      <text x="277" y="576" fill="#ffbf70">左声道　·　3 拍</text>
+      <text x="640" y="576" fill="#fff1c5">8 轮　×　48 帧</text>
+      <text x="1003" y="576" fill="#70fbff">右声道　·　4 拍</text>
+    </g>
+    <g transform="translate(0 607)" stroke-width="1.6" fill="none">
+      <g stroke="#ffb456"><circle cx="233" r="12"/><circle cx="233" r="8" fill="#ffb456"/><circle cx="277" r="8"/><circle cx="321" r="8"/></g>
+      <g stroke="#50fafa"><circle cx="937" r="12"/><circle cx="937" r="8" fill="#50fafa"/><circle cx="981" r="8"/><circle cx="1025" r="8"/><circle cx="1069" r="8"/></g>
+      <circle cx="528" r="10" stroke="#fff2c6"/><circle cx="528" r="5" fill="#fff2c6"/>
+      <path stroke="#fff2c6" opacity=".5" stroke-width="10" stroke-linecap="round" stroke-dasharray=".01 31.99" d="M560 0H753"/>
+    </g>
+    <rect x="160" y="656" width="961" height="16" fill="url(#ruler)"/>
+    <path fill="none" stroke-width="4" stroke="#ffb456" d="M160 646V659M480 646V659M800 646V659"/>
+    <path fill="none" stroke-width="4" stroke="#50fafa" d="M160 669V682M400 669V682M640 669V682M880 669V682"/>
+    <circle cx="160" cy="664" r="5" fill="#fff7d5"/>
+    <g font-family="monospace" font-size="14" text-anchor="middle">
+      <g fill="#ffbf70"><text x="105" y="653">L</text><text x="160" y="640">00</text><text x="480" y="640">16</text><text x="800" y="640">32</text></g>
+      <g fill="#70fbff"><text x="105" y="685">R</text><text x="160" y="701">00</text><text x="400" y="701">12</text><text x="640" y="701">24</text><text x="880" y="701">36</text></g>
+      <text x="1165" y="669" fill="#bbdaec">48 ↻</text>
+    </g>
+  </g>
+</svg>
